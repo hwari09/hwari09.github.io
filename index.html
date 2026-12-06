@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="v-editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FaceOnLive Notes: Remote ID Verification and Face Match</title>
+<meta name="description" content="Personal notes on FaceOnLive: how selfie and ID document checks work, what liveness and face match do, where manual review still matters.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="hwari09">
+<link rel="canonical" href="https://hwari09.github.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceOnLive">
+<meta property="og:title" content="FaceOnLive Notes: Remote ID Verification and Face Match">
+<meta property="og:description" content="Personal notes on FaceOnLive: how selfie and ID document checks work, what liveness and face match do, where manual review still matters.">
+<meta property="og:url" content="https://hwari09.github.io/">
+<meta property="og:image" content="/assets/og-index.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://hwari09.github.io/#site", "name": "FaceOnLive notes", "url": "https://hwari09.github.io/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does FaceOnLive include sanctions screening?", "acceptedAnswer": {"@type": "Answer", "text": "The description lists AML, PEP and sanctions screening as part of onboarding. I would still check which lists are covered and how often they are updated."}}, {"@type": "Question", "name": "Can it replace manual review completely?", "acceptedAnswer": {"@type": "Answer", "text": "I would not plan on that. Old documents, glare, bad light and identical twins are known weak spots, so a human check should stay available."}}]}, {"@type": "SoftwareApplication", "name": "FaceOnLive", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "url": "https://faceonlive.com", "description": "Personal notes on FaceOnLive: how selfie and ID document checks work, what liveness and face match do, where manual review still matters.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceOnLive notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/" aria-current="page">Start</a><a href="/how-it-works/">How it works</a><a href="/checklist/">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>What I found when I looked at FaceOnLive for identity checks</h1>
+<p class="lead">I wanted to know what this tool does once a stranger sends a selfie and a photo of an ID. Some people call it face search, but the description reads more like checking two images against each other. These are my working notes, kept short and written for myself first.</p>
+<p><a class="cta" href="https://faceonlive.com/?utm_source=github&utm_medium=pages&utm_campaign=hwari09">Read the full verification notes</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<ul class="trust"><li>Notes cover passports, national IDs, driver licences and residence permits</li><li>Weak spots are written down next to the strengths</li><li>Comparisons name specific products and specific questions</li></ul>
+</div></div>
+
+<main id="main"><section class="block"><div class="wrap"><h2 id="s0">What it actually does</h2><p>The flow is simple. A person takes a selfie and photographs an identity document, and the service reads the document and compares the face on it with the selfie.</p><p>So the core job is matching one face to one document portrait. I would not describe it as searching a crowd for a face.</p><ul><li>Selfie plus ID document</li><li>Document check and face match</li><li>Liveness check on the selfie</li></ul></div></section><section class="block"><div class="wrap"><h2 id="s1">Documents it handles</h2><p>The supported types are passport, national ID card, driver licence and residence permit. That covers most of what a fintech, marketplace or gaming signup will see.</p><p>I would still test with the exact countries and card versions my users carry, because a list of types says little about every regional layout.</p></div></section><section class="block"><div class="wrap"><h2 id="s2">Liveness and screen tricks</h2><p>Liveness is there so a photo of a photo, or a replay on another screen, gets rejected. This matters more than the match itself, since a good match against a fake presentation proves nothing.</p><p>I would want to try these attacks myself on a test account before trusting the setting.</p></div></section><section class="block"><div class="wrap"><h2 id="s3">Where it struggles</h2><p>The weak spots are plain and fairly ordinary. Very old documents, glare, cropped document photos and poor lighting all cause trouble, and identical twins can confuse a face match.</p><p>That is why I keep a manual review queue in the plan rather than treating every rejection as final.</p><ul><li>Very old documents</li><li>Glare or cropped photos</li><li>Dim lighting</li><li>Identical twins</li></ul></div></section><section class="block"><div class="wrap"><h2 id="s4">How I would compare it</h2><p>The names that come up beside it are Onfido, Jumio, Sumsub, Veriff, Persona and Au10tix. I have not run them side by side, so I am not ranking anyone here.</p><p>What I would ask each vendor is the same set of questions: which documents, how liveness is done, whether AML, PEP and sanctions screening is included, and whether delivery is an API or SDK for web and mobile.</p></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>Does FaceOnLive include sanctions screening?</summary><p>The description lists AML, PEP and sanctions screening as part of onboarding. I would still check which lists are covered and how often they are updated.</p></details><details><summary>Can it replace manual review completely?</summary><p>I would not plan on that. Old documents, glare, bad light and identical twins are known weak spots, so a human check should stay available.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/how-it-works/">How it works<span>the full workflow</span></a><a href="/checklist/">Checklist<span>the checks</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by hwari09. Tool: <a href="https://faceonlive.com">faceonlive.com</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
